@@ -93,6 +93,18 @@ bun run status:token -- --remote --admin  # 管理者トークン
 - 同時に `apps/status/tokens.local.csv` / `tokens.remote.csv`（`id,name,url`）を書き出します。gitignore 済みですが、間違って公開しないように注視してください。
 - `--admin` は `admin_tokens` に自然キーが無いため、既存の管理者トークンをすべて失効させてから 1 件だけ入れます。
 
+### データの書き出し
+
+D1 の全テーブルをテーブルごとの CSV に書き出します。読み取りだけで、D1 は変更しません。
+
+```sh
+bun run status:export             # ローカル D1 → apps/status/export/local/
+bun run status:export -- --remote # 本番 D1 → apps/status/export/remote/
+```
+
+- unixtime の列（`*_at`, `accept_from`, `accept_until`）は、隣に日本時間の `*_jst` 列を足します。
+- Excel でそのまま開けるように BOM 付き UTF-8 で書きます。`export/` は gitignore 済みです。
+
 ### 管理者モード
 
 管理者 URL でアクセスすると管理画面になります。ヘッダー右のタブで「ステータス」と「設定」を切り替えます。

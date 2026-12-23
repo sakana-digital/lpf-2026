@@ -51,5 +51,8 @@ docs/.vitepress/cache
 # Issued status tokens (distribution list)
 apps/status/tokens.*.csv
 
+# Remote D1 dumps
+apps/status/export
+
 # Panda CSS
 apps/status/styled-system

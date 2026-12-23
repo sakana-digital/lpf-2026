@@ -23,6 +23,7 @@
     "status:build": "vp run status#build",
     "status:deploy": "vp run status#deploy",
     "status:token": "vp run status#token:issue",
+    "status:export": "vp run status#db:export",
     "status:migrate": "vp run status#migrate",
     "status:seed": "vp run status#seed",
     "status:typegen": "vp run status#cf-typegen",
